@@ -343,6 +343,7 @@ section.trust { padding: 28px 0; background: #fff; border-bottom: 1px solid var(
 .price-notes { margin-top: 22px; display: grid; gap: 12px; }
 @media (min-width: 900px) { .price-notes { grid-template-columns: 1fr 1fr; } }
 .price-notes > div { border-top: 1px solid var(--line-2); padding: 14px 0 0; font-size: var(--fs-m); color: var(--muted); }
+.price-date { margin-top: 16px; font-size: var(--fs-s); color: var(--muted); }
 .price-notes strong { color: var(--ink); display: block; margin-bottom: 3px; }
 
 /* team and the empty proof slot */
