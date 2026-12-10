@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "tests": {
+    "real_text": {
+      "status": "published",
+      "publish_ok": true,
+      "updated": "2026-12-06",
+      "title": "Blind test on real job descriptions",
+      "subtitle": "Public permit records, small federal job scopes and forum posts, not written by us.",
+      "status_text": "Finished 2026-12-06",
+      "headline": null,
+      "basis": "Set 1 of our real-text test (tools/eval/real-sources), run 2026-12-06: 194 descriptions two labelling models (Opus and Sonnet, run separately) agreed on, 92 in scope, 3 live reads each, priced against our example price lists, not an owner's own.",
+      "metrics": [
+        {
+          "id": "price_to_cent",
+          "label": "Base price right to the cent on all three reads",
+          "value": 76,
+          "of": 92,
+          "unit": "jobs",
+          "status": "published",
+          "note": null
+        },
+        {
+          "id": "bare_ai_price_to_cent",
+          "label": "The model on its own, same price list, same jobs",
+          "value": 58,
+          "of": 92,
+          "unit": "jobs",
+          "status": "published",
+          "note": null
+        },
+        {
+          "id": "job_type_match",
+          "label": "Job type read the same as the labellers",
+          "value": 86,
+          "of": 92,
+          "unit": "jobs",
+          "status": "published",
+          "note": null
+        },
+        {
+          "id": "refused_out_of_scope",
+          "label": "Jobs our owners do not offer, turned down",
+          "value": 82,
+          "of": 102,
+          "unit": "jobs",
+          "status": "published",
+          "note": null
+        }
+      ],
+      "caveats": [
+        "On these 92 jobs quotekit priced 76 right and the model on its own 58. Counting each job as independent, a gap that size is unlikely to be chance (exact McNemar p = 0.0009); the jobs come from 17 trades that share price lists, too few to test trade by trade. A second fresh set of 52 jobs, run once: 78.8% against 65.4%, the same direction, too small to call significant on its own (tools/eval/real-sources-2/RESULT.md)."
+      ],
+      "report_url": null
+    },
+    "rehearsal": {
+      "status": "published",
+      "publish_ok": true,
+      "updated": "2026-12-06",
+      "title": "Setup rehearsal",
+      "subtitle": "A realistic simulated owner. Not a client.",
+      "status_text": "Finished 2026-12-06",
+      "headline": null,
+      "basis": "Redwood Septic rehearsal (tools/rehearsal/redwood-septic), run 2026-12-06: 23 held-back jobs, 3 drafts each. Against our own bar the result was not yet a pass.",
+      "test_set_uses": 1,
+      "metrics": [
+        {
+          "id": "jobs_within",
+          "label": "Held-back jobs where every draft landed within 10 percent",
+          "value": 17,
+          "of": 23,
+          "unit": "jobs",
+          "status": "published",
+          "note": "Our bar is 80 percent."
+        },
+        {
+          "id": "typical_miss_pct",
+          "label": "Typical miss on the total",
+          "value": 0,
+          "of": null,
+          "unit": "percent",
+          "status": "published",
+          "note": "Median. The worst single draft was off by 20.9 percent."
+        },
+        {
+          "id": "lines_missed",
+          "label": "Jobs where a draft left off a line he charged",
+          "value": 6,
+          "of": 23,
+          "unit": "jobs",
+          "status": "published",
+          "note": "In 5 of the 6, the line was not on his price list yet.",
+          "show_pct": false
+        }
+      ],
+      "jobs": [],
+      "caveats": [
+        "The owner is simulated. His prices, notes and past jobs were made up to look like a real septic shop's, and no client's data is in it."
+      ],
+      "report_url": null
+    }
+  },
+  "_schema": {
+    "tests.<id>": "One object per panel. index.html and proof.html have panels for real_text and rehearsal; a panel with no matching object keeps its static text.",
+    "status": "pending | published | withdrawn. Numbers render only when status is published AND publish_ok is true.",
+    "publish_ok": "true only when the data may be shown: public or permitted descriptions for real_text, and for rehearsal once it is checked that it says simulated everywhere.",
+    "updated": "YYYY-MM-DD, shown in the status chip.",
+    "title / subtitle / status_text": "Panel heading, the line under it, and the chip text while pending. Keep 'simulated' and 'not a client' in the rehearsal subtitle.",
+    "headline": "Optional plain sentence shown above the numbers, written by a person.",
+    "basis": "Plain sentence shown under the numbers, for example '40 descriptions, 2 labellers, 3 live reads each, run 2026-12-08.'",
+    "metrics[]": "id, label, value (number or null), of (denominator or null), unit (percent | jobs | lines | drafts | reads | usd | cents), status (pending | published), note (small text under the label). A metric renders only when its status is published and value is a number. Labels may be changed; ids are only for you. With 'of' set, a share is printed after the count unless show_pct is false.",
+    "test_set_uses": "rehearsal only. Over 1 prints 'partly a practice set'.",
+    "jobs[]": "rehearsal only, rows on proof.html. {\"id\": \"H017\", \"type\": \"pump_out\", \"owner_total\": 1145, \"at_todays_prices\": 1180, \"drafts\": [1180, 1180, 1225], \"off_by_pct\": [0, 0, 3.8], \"lines_missed\": [\"Locate tank\"], \"notes_ref\": \"history/notes/H017.txt\"}",
+    "caveats[]": "Plain sentences shown under the numbers.",
+    "report_url": "Optional relative link to the full report page."
+  }
+}

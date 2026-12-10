@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_research/
+Disallow: /_shots/
+
+Sitemap: https://jdardash.github.io/quotes/sitemap.xml
